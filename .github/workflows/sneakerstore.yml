@@ -1,0 +1,35 @@
+name: SneakerStore CI
+
+on:
+  pull_request:
+    branches:
+      - dev
+  push:
+    branches:
+      - main
+      - dev
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Клонирование репозитория
+        uses: actions/checkout@v4
+
+      - name: Установка Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Установка зависимостей
+        run: |
+          python -m pip install --upgrade pip
+
+      - name: Проверка версии Python
+        run: |
+          python --version
+
+      - name: Проверка структуры проекта
+        run: |
+          echo "SneakerStore workflow успешно запущен"
