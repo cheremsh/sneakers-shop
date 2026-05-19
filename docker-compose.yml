@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  notification-service:
+    build: ./services/notification-service
+    container_name: sneaker-notification-service
+    ports:
+      - "4001:4001"
+    networks:
+      - sneaker-network
+
+  analytics-service:
+    build: ./services/analytics-service
+    container_name: sneaker-analytics-service
+    ports:
+      - "4002:4002"
+    networks:
+      - sneaker-network
+
+networks:
+  sneaker-network:
+    driver: bridge
